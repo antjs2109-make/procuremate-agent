@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { ComparisonView } from "@/components/ComparisonView";
 import { formatMoney } from "@/lib/quote/format";
-import { SAMPLE_BUYER, SAMPLE_CURRENT, SAMPLE_PREVIOUS } from "@/lib/quote/samples";
+import { MESSY_CURRENT, MESSY_PREVIOUS, SAMPLE_BUYER, SAMPLE_CURRENT, SAMPLE_PREVIOUS } from "@/lib/quote/samples";
 import type { ComparisonResult } from "@/lib/quote/types";
 
 type Mode = "sample" | "paste" | "upload";
@@ -28,6 +28,9 @@ const SAMPLE_JSON = JSON.stringify(
 
 export function ReviewWorkbench({ autoSample = false }: { autoSample?: boolean }) {
   const [mode, setMode] = useState<Mode>(autoSample ? "sample" : "sample");
+  const [variant, setVariant] = useState<"standard" | "messy">("standard");
+  const samplePrev = variant === "messy" ? MESSY_PREVIOUS : SAMPLE_PREVIOUS;
+  const sampleCur = variant === "messy" ? MESSY_CURRENT : SAMPLE_CURRENT;
   const [pasted, setPasted] = useState("");
   const [fileName, setFileName] = useState<string | null>(null);
   const [uploaded, setUploaded] = useState<string | null>(null);
@@ -69,7 +72,10 @@ export function ReviewWorkbench({ autoSample = false }: { autoSample?: boolean }
     [],
   );
 
-  const runSample = useCallback(() => void compare({ sample: true }, "sample"), [compare]);
+  const runSample = useCallback(
+    () => void compare(variant === "messy" ? { sample: true, variant: "messy" } : { sample: true }, "sample"),
+    [compare, variant],
+  );
 
   useEffect(() => {
     if (!autoSample || autoRan.current) return;
@@ -175,34 +181,53 @@ export function ReviewWorkbench({ autoSample = false }: { autoSample?: boolean }
 
           {mode === "sample" && (
             <div>
+              <div className="form-actions" style={{ marginBottom: 12 }}>
+                <button
+                  className={variant === "standard" ? "btn btn--primary btn--sm" : "btn btn--sm"}
+                  aria-pressed={variant === "standard"}
+                  onClick={() => setVariant("standard")}
+                  type="button"
+                >
+                  Standard sample
+                </button>
+                <button
+                  className={variant === "messy" ? "btn btn--primary btn--sm" : "btn btn--sm"}
+                  aria-pressed={variant === "messy"}
+                  onClick={() => setVariant("messy")}
+                  type="button"
+                >
+                  Messy real-world sample
+                </button>
+              </div>
               <p className="small muted" style={{ marginBottom: 12 }}>
-                A repeat order for assembly tools. The revised quote&rsquo;s total is lower, but prices and commercial
-                terms moved the wrong way. Synthetic data; safe to share.
+                {variant === "messy"
+                  ? "Re-typed from a supplier email: no SKU on two lines, a VAT 10% line added, one stated amount does not match quantity × price, and most terms, the validity date and the stated total are missing. Missing fields are reported as not stated — never guessed. Synthetic data; safe to share."
+                  : "A repeat order for assembly tools. The revised quote’s total is lower, but prices and commercial terms moved the wrong way. Synthetic data; safe to share."}
               </p>
               <div className="evidence" style={{ marginBottom: 12 }}>
                 <div className="evidence__row">
                   <span>Previous</span>
                   <b>
-                    {SAMPLE_PREVIOUS.quoteId} · {SAMPLE_PREVIOUS.lines.length} lines ·{" "}
+                    {samplePrev.quoteId} · {samplePrev.lines.length} lines ·{" "}
                     {formatMoney(
-                      SAMPLE_PREVIOUS.lines.reduce((s, l) => s + l.quantity * l.unitPrice, 0),
-                      SAMPLE_PREVIOUS.currency,
+                      samplePrev.lines.reduce((s, l) => s + l.quantity * l.unitPrice, 0),
+                      samplePrev.currency,
                     )}
                   </b>
                 </div>
                 <div className="evidence__row">
                   <span>Current</span>
                   <b>
-                    {SAMPLE_CURRENT.quoteId} · {SAMPLE_CURRENT.lines.length} lines ·{" "}
+                    {sampleCur.quoteId} · {sampleCur.lines.length} lines ·{" "}
                     {formatMoney(
-                      SAMPLE_CURRENT.lines.reduce((s, l) => s + l.quantity * l.unitPrice, 0),
-                      SAMPLE_CURRENT.currency,
+                      sampleCur.lines.reduce((s, l) => s + l.quantity * l.unitPrice, 0),
+                      sampleCur.currency,
                     )}
                   </b>
                 </div>
                 <div className="evidence__row">
                   <span>Vendor</span>
-                  <b>{SAMPLE_CURRENT.vendor}</b>
+                  <b>{sampleCur.vendor}</b>
                 </div>
               </div>
               <div className="form-actions">

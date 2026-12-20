@@ -5,6 +5,14 @@
 Submission for **Merry Shipmas 2026** · Fetch.ai main challenge — *Get Your Agent Hired*.
 Built on the existing ProcureMate quote-comparison prototype. The Fetch.ai agent integration, the English review workflow and the quote-level comparison layer are new in this build; the calculation core is reused (see [What is new and what is reused](#what-is-new-and-what-is-reused)).
 
+**Live links (Merry Shipmas submission, 2026-12-20)**
+
+- Web app (public HTTPS): https://merry-shipmas-procuremate.vercel.app — sample review: `/review?sample=1`
+- Source: https://github.com/antjs2109-make/procuremate-agent
+- Agentverse agent: **ProcureMate Quote Review** `@procuremate-quote-re` — https://agentverse.ai/agents/details/agent1qgva5vl8n7ntdk72cytumvfmtl4yhuv9pac4pj888n5nmjyzz6pejgjm49l
+
+**v2 (from peer feedback on v1):** added a **Messy real-world sample** toggle on `/review` — a quote re-typed from a supplier email with missing SKUs, a VAT line added, a stated-amount error, and most terms, validity and stated total missing (served by `POST /api/compare {"sample": true, "variant": "messy"}`); and an input/confidence note on `/review` stating that the input is structured JSON (no OCR/extraction) and unstated fields are reported as “not stated”.
+
 ---
 
 ## What it does
@@ -306,10 +314,10 @@ The full profile README, including input format, comparison scope, calculation m
 - **No purchase is approved, no supplier is selected and no message is sent.** The draft is text to copy.
 - Sample quotes are synthetic and marked as such.
 
-## Not built yet (next steps before submission)
+## Submission status (updated 2026-12-20)
 
-1. Register the agent on Agentverse and publish the profile (`agent/AGENTVERSE_README.md`), using a public HTTPS deployment of this app for `PROCUREMATE_API_URL`.
-2. Deploy the web app to a public URL so the review link in agent replies opens without sign-in.
-3. Confirm discovery and a live conversation from ASI:One.
-4. Record the 60-second demo with the real screen and the agent conversation.
-5. Collect external procurement/operations test feedback (2 peer reviews, 2 received, 1 reflected) and publish the updated build.
+- **Web app deployed over public HTTPS:** https://merry-shipmas-procuremate.vercel.app (Vercel, Next.js; `/api/compare` verified live).
+- **GitHub public repo:** https://github.com/antjs2109-make/procuremate-agent
+- **Agentverse:** hosted agent *ProcureMate Quote Review* (`@procuremate-quote-re`) is live on Agentverse and ASI:One available; it calls this deployment's `/api/compare` for the `sample` flow.
+- **v2 shipped from peer feedback** (see top of this file): messy sample + input/confidence note.
+- **Remaining at submission:** 60-second demo recording and the event's 2/2/1 peer-feedback gate (done via the Merry Shipmas app).

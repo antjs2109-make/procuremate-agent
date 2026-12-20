@@ -128,6 +128,138 @@ export const SAMPLE_CURRENT: QuoteDocument = {
   },
 };
 
+/**
+ * Messy real-world sample (added in v2, from peer feedback on v1).
+ *
+ * Re-typed from a supplier email rather than a clean quote system:
+ * - two lines have no SKU (matched by description only)
+ * - one line's stated amount does not equal quantity × unit price
+ * - a "VAT 10%" line was added on the revision
+ * - most commercial terms, the validity date and the stated total are missing
+ *
+ * Synthetic data; not a real supplier quote.
+ */
+export const MESSY_PREVIOUS: QuoteDocument = {
+  quoteId: "E-2026-118",
+  vendor: "Northwind Fasteners BV",
+  issuedAt: "2026-09-01",
+  validUntil: "2026-11-30",
+  currency: "EUR",
+  contactName: "J. de Vries",
+  notes: "Synthetic messy sample for the ProcureMate demo. Not a real supplier quote.",
+  lines: [
+    {
+      sku: "BX-100",
+      description: "Stainless hex bolt M8, box of 100",
+      unit: "box",
+      quantity: 20,
+      unitPrice: 18.5,
+      amount: 370,
+    },
+    {
+      sku: "WS-250",
+      description: "Wide washer M8, box of 250",
+      unit: "box",
+      quantity: 10,
+      unitPrice: 12.0,
+      amount: 120,
+    },
+    {
+      description: "Nylon lock nut M8, box of 100",
+      unit: "box",
+      quantity: 15,
+      unitPrice: 9.8,
+      amount: 147,
+    },
+    {
+      sku: "HD-50",
+      description: "Hex key set, 1.5–10 mm",
+      unit: "set",
+      quantity: 5,
+      unitPrice: 24,
+      amount: 120,
+    },
+  ],
+  statedTotal: 757,
+  terms: {
+    incoterms: "EXW",
+    paymentDays: 30,
+    advancePaymentPct: 0,
+    earlyPaymentDiscountPct: null,
+    lateDeliveryPenaltyPctPerWeek: null,
+    lateDeliveryPenaltyCapPct: null,
+    warrantyMonths: 12,
+    priceValidityDays: 90,
+    leadTimeDays: 21,
+    minimumOrderQty: 1,
+    freightIncluded: false,
+  },
+};
+
+export const MESSY_CURRENT: QuoteDocument = {
+  quoteId: "E-2027-003",
+  vendor: "Northwind Fasteners BV",
+  issuedAt: "2026-12-15",
+  currency: "EUR",
+  contactName: "J. de Vries",
+  notes: "Synthetic messy sample for the ProcureMate demo. Not a real supplier quote.",
+  lines: [
+    {
+      sku: "BX-100",
+      description: "Stainless hex bolt M8, box of 100 (rev B)",
+      unit: "box",
+      quantity: 20,
+      unitPrice: 20.5,
+      amount: 410,
+    },
+    {
+      sku: "WS-250",
+      description: "Wide washer M8, box of 250",
+      unit: "box",
+      quantity: 10,
+      unitPrice: 13.0,
+      amount: 130,
+    },
+    {
+      description: "Nylon lock nut M8, box of 100",
+      unit: "box",
+      quantity: 20,
+      unitPrice: 9.8,
+      amount: 206,
+    },
+    {
+      sku: "HD-50",
+      description: "Hex key set, 1.5–10 mm",
+      unit: "set",
+      quantity: 5,
+      unitPrice: 24,
+      // Stated amount differs from 5 × 24 = 120 — supplier arithmetic error.
+      amount: 130,
+    },
+    {
+      description: "VAT 10%",
+      unit: "lot",
+      quantity: 1,
+      unitPrice: 87.6,
+      amount: 87.6,
+    },
+  ],
+  statedTotal: null,
+  terms: {
+    incoterms: null,
+    paymentDays: 30,
+    advancePaymentPct: null,
+    earlyPaymentDiscountPct: null,
+    lateDeliveryPenaltyPctPerWeek: null,
+    lateDeliveryPenaltyCapPct: null,
+    warrantyMonths: null,
+    priceValidityDays: null,
+    leadTimeDays: null,
+    minimumOrderQty: null,
+    freightIncluded: null,
+  },
+};
+
 export const SAMPLE_BUYER: BuyerProfile = {
   company: "Cobalt Manufacturing",
   senderName: "Jordan Ellis",

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { compareQuotes } from "@/lib/quote/compare";
-import { SAMPLE_BUYER, SAMPLE_CURRENT, SAMPLE_PREVIOUS } from "@/lib/quote/samples";
+import { MESSY_CURRENT, MESSY_PREVIOUS, SAMPLE_BUYER, SAMPLE_CURRENT, SAMPLE_PREVIOUS } from "@/lib/quote/samples";
 import { DEFAULT_POLICY } from "@/lib/quote/policy";
 import { validateCompareRequest } from "@/lib/quote/validate";
 import type { CompareErrorCode } from "@/lib/quote/types";
@@ -76,9 +76,16 @@ export async function POST(request: Request) {
   const todayISO = new Date().toISOString().slice(0, 10);
   const isSample =
     typeof body === "object" && body !== null && "sample" in body && (body as { sample?: unknown }).sample === true;
+  // v2: "sample": true runs the standard sample; { "sample": true, "variant": "messy" } runs the messy one.
+  const sampleVariant: "standard" | "messy" =
+    isSample && typeof body === "object" && body !== null && (body as { variant?: unknown }).variant === "messy"
+      ? "messy"
+      : "standard";
 
   const payload = isSample
-    ? { previous: SAMPLE_PREVIOUS, current: SAMPLE_CURRENT, policy: DEFAULT_POLICY, buyer: { ...SAMPLE_BUYER, todayISO } }
+    ? sampleVariant === "messy"
+      ? { previous: MESSY_PREVIOUS, current: MESSY_CURRENT, policy: DEFAULT_POLICY, buyer: { ...SAMPLE_BUYER, todayISO } }
+      : { previous: SAMPLE_PREVIOUS, current: SAMPLE_CURRENT, policy: DEFAULT_POLICY, buyer: { ...SAMPLE_BUYER, todayISO } }
     : body;
 
   const validated = validateCompareRequest(payload, { todayISO });
@@ -89,7 +96,7 @@ export async function POST(request: Request) {
   try {
     const result = compareQuotes(validated);
     return NextResponse.json(
-      { ok: true, sample: isSample, result },
+      { ok: true, sample: isSample, ...(isSample ? { variant: sampleVariant } : {}), result },
       { headers: { ...CORS, "cache-control": "no-store" } },
     );
   } catch (error) {
@@ -114,7 +121,7 @@ export async function GET() {
       description:
         "Deterministic comparison of a previous and a current supplier quote. Calculates line-price changes, totals, a same-scope (like-for-like) price effect, commercial-term changes, risk flags and a supplier clarification draft. No LLM is used for numbers.",
       accepts: {
-        sample: '{ "sample": true }',
+        sample: '{ "sample": true }  (add "variant": "messy" for the messy real-world sample)',
         quotes: {
           previous: "QuoteDocument",
           current: "QuoteDocument",

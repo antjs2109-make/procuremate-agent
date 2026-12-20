@@ -24,6 +24,11 @@ export default async function ReviewPage({
             Two quotes in, one evidence-backed review out. Every figure is calculated from the documents; every flag
             shows the previous value, the current value and the formula behind it.
           </p>
+          <p className="small muted">
+            Input is structured JSON — there is no OCR or automatic extraction in this build. A field you provide has
+            full confidence; a field the quote does not state (for example warranty or lead time) is reported as
+            “not stated” and never guessed.
+          </p>
         </div>
         <div className="hash-line">
           <span>math by code</span>
