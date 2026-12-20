@@ -1,0 +1,20 @@
+{
+  "id": "quote_2025",
+  "label": "2025년 계약(기존)",
+  "vendorName": "한빛오피스솔루션 주식회사",
+  "issuedAt": "2025-11-28",
+  "termMonths": 12,
+  "monthlyAmount": 100000,
+  "autoRenewMonths": 0,
+  "penaltyRate": 0,
+  "delayLiability": "supplier",
+  "liabilityCapMonths": 3,
+  "paymentDays": 30,
+  "maintenanceIncluded": true,
+  "quantity": 15,
+  "unitPrice": 100000,
+  "items": [
+    { "name": "복합기 HB-3300 (렌탈)", "unit": "대·월", "qty": 15, "unitPrice": 100000, "amount": 1500000 }
+  ],
+  "note": "데모용 가상 조건입니다. 1년 계약, 자동연장 없음, 위약금 없음, 지연 책임 공급사 부담, 유지보수·소모품 포함."
+}

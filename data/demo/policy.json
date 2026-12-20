@@ -1,0 +1,13 @@
+{
+  "id": "policy_default",
+  "name": "사내 구매·운영 기준표 (기본 팩)",
+  "maxPriceIncrease": 0.05,
+  "maxTermMonths": 12,
+  "maxPenaltyRate": 0.1,
+  "maxPaymentDays": 30,
+  "minLiabilityCapMonths": 3,
+  "allowAutoRenew": false,
+  "requireMaintenanceIncluded": true,
+  "updatedAt": "2026-12-01",
+  "note": "고객사가 직접 정한 내부 기준입니다. 법률 기준이 아니며, 이 화면은 기준과의 차이만 표시합니다."
+}

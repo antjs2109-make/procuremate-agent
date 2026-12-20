@@ -1,0 +1,9 @@
+# uAgents runtime for the ProcureMate Quote Review Agent (ACP 0.3.0).
+uagents==0.27.0
+python-dotenv==1.2.4
+
+# Optional — only for the plain-English polish pass (PROCUREMATE_LLM_NARRATIVE=1):
+# openai>=1.40.0
+#
+# Development only:
+# pytest>=8.0

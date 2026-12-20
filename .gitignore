@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.run/
+out/
+.DS_Store
+*.log
+.env*.local
+.vercel/
+
+# Python agent
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+agent/.env

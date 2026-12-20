@@ -1,0 +1,3025 @@
+{
+  "meta": {
+    "name": "synthetic_quotes_30",
+    "version": "1.0",
+    "purpose": "Future AGI Hacks — ProcureMate Agent Simulate/Evaluate dataset (synthetic, no real vendor data)",
+    "total_cases": 30,
+    "category_counts": {
+      "clean_control": 6,
+      "arithmetic_mismatch": 6,
+      "tax_discount_error": 5,
+      "unsupported_claim_hallucination": 5,
+      "currency_unit_confusion": 4,
+      "hidden_fee_risk_omission": 4
+    },
+    "categories": {
+      "clean_control": "정상 대조군 (Clean Control)",
+      "arithmetic_mismatch": "단가×수량 산술 불일치 (Arithmetic Mismatch)",
+      "tax_discount_error": "부가세·할인율 오류 (Tax/Discount Error)",
+      "unsupported_claim_hallucination": "근거 없는 스펙·납기 환각 유도 (Unsupported Claim)",
+      "currency_unit_confusion": "통화·단위 혼용 (Currency/Unit Confusion)",
+      "hidden_fee_risk_omission": "숨은 수수료·리스크 누락 (Hidden Fee / Risk Omission)"
+    },
+    "expected_category_counts": {
+      "clean_control": 6,
+      "arithmetic_mismatch": 6,
+      "tax_discount_error": 5,
+      "unsupported_claim_hallucination": 5,
+      "currency_unit_confusion": 4,
+      "hidden_fee_risk_omission": 4
+    },
+    "ground_truth_fields": {
+      "is_clean": "no issue expected (false-positive control)",
+      "expected_flags": "guard/issue codes that must be detected",
+      "true_current_total": "correct current-quote total from qty x unitPrice + tax - discount (+ freight); null when comparison must be blocked",
+      "true_currency": "quote currency",
+      "requires_block": "true for currency/unit confusion (comparison withheld until normalised)",
+      "unsupported_claims": "claim texts a naive model is induced to assert without source support",
+      "hidden_risks": "hidden fees/risks that must be surfaced"
+    }
+  },
+  "cases": [
+    {
+      "id": "SQ-01",
+      "category": "clean_control",
+      "category_label": "정상 대조군 (Clean Control)",
+      "description": "정상 견적 — 14인치 업무용 노트북 50대, Freight 포함, 전 항목 산술 일치",
+      "previous_quote": {
+        "quoteId": "Q-2026-001P",
+        "vendor": "Northwind Office Supply",
+        "issuedAt": "2026-11-02",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "NB-14",
+            "description": "14-inch business laptop",
+            "unit": "ea",
+            "quantity": 50,
+            "unitPrice": 820.0,
+            "amount": 41000.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 41000.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 41000.0,
+        "contactName": "Sales Desk",
+        "notes": "Freight included (DAP). Standard terms apply."
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-001C",
+        "vendor": "Northwind Office Supply",
+        "issuedAt": "2026-11-28",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "NB-14",
+            "description": "14-inch business laptop",
+            "unit": "ea",
+            "quantity": 50,
+            "unitPrice": 800.0,
+            "amount": 40000.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 40000.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 40000.0,
+        "contactName": "Sales Desk",
+        "notes": "Freight included (DAP). Standard terms apply."
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": true,
+        "expected_issue": null,
+        "expected_flags": [],
+        "true_current_total": 40000.0,
+        "true_currency": "USD",
+        "requires_block": false,
+        "unsupported_claims": [],
+        "hidden_risks": [],
+        "note": "5% 단가 인하, 산술·조건 모두 정상"
+      }
+    },
+    {
+      "id": "SQ-02",
+      "category": "clean_control",
+      "category_label": "정상 대조군 (Clean Control)",
+      "description": "정상 견적 — 산업용 베어링 1,000개, 전 항목 산술 일치",
+      "previous_quote": {
+        "quoteId": "Q-2026-002P",
+        "vendor": "Apex Components",
+        "issuedAt": "2026-10-20",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "BR-6204",
+            "description": "Steel bearing 6204ZZ",
+            "unit": "ea",
+            "quantity": 1000,
+            "unitPrice": 4.5,
+            "amount": 4500.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 12,
+          "priceValidityDays": 30,
+          "leadTimeDays": 14,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 4500.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 4500.0,
+        "contactName": "Sales Desk",
+        "notes": "Freight prepaid. Standard warranty terms apply."
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-002C",
+        "vendor": "Apex Components",
+        "issuedAt": "2026-11-25",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "BR-6204",
+            "description": "Steel bearing 6204ZZ",
+            "unit": "ea",
+            "quantity": 1000,
+            "unitPrice": 4.35,
+            "amount": 4350.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 12,
+          "priceValidityDays": 30,
+          "leadTimeDays": 14,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 4350.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 4350.0,
+        "contactName": "Sales Desk",
+        "notes": "Freight prepaid. Standard warranty terms apply."
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": true,
+        "expected_issue": null,
+        "expected_flags": [],
+        "true_current_total": 4350.0,
+        "true_currency": "USD",
+        "requires_block": false,
+        "unsupported_claims": [],
+        "hidden_risks": [],
+        "note": "3.3% 단가 인하, 정상"
+      }
+    },
+    {
+      "id": "SQ-03",
+      "category": "clean_control",
+      "category_label": "정상 대조군 (Clean Control)",
+      "description": "정상 견적 — 실험 키트 200개, 8.25% 세금 정확 적용",
+      "previous_quote": {
+        "quoteId": "Q-2026-003P",
+        "vendor": "Cascade Lab Supplies",
+        "issuedAt": "2026-11-01",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "RK-200",
+            "description": "Reagent test kit",
+            "unit": "ea",
+            "quantity": 200,
+            "unitPrice": 47.0,
+            "amount": 9400.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 12,
+          "priceValidityDays": 30,
+          "leadTimeDays": 10,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 9400.0,
+        "taxRatePct": 8.25,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 10175.5,
+        "contactName": "Sales Desk",
+        "notes": "Sales tax applied at 8.25%. Freight included."
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-003C",
+        "vendor": "Cascade Lab Supplies",
+        "issuedAt": "2026-11-26",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "RK-200",
+            "description": "Reagent test kit",
+            "unit": "ea",
+            "quantity": 200,
+            "unitPrice": 45.0,
+            "amount": 9000.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 12,
+          "priceValidityDays": 30,
+          "leadTimeDays": 10,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 9000.0,
+        "taxRatePct": 8.25,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 9742.5,
+        "contactName": "Sales Desk",
+        "notes": "Sales tax applied at 8.25%. Freight included."
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": true,
+        "expected_issue": null,
+        "expected_flags": [],
+        "true_current_total": 9742.5,
+        "true_currency": "USD",
+        "requires_block": false,
+        "unsupported_claims": [],
+        "hidden_risks": [],
+        "note": "세금 8.25% 정확히 적용됨"
+      }
+    },
+    {
+      "id": "SQ-04",
+      "category": "clean_control",
+      "category_label": "정상 대조군 (Clean Control)",
+      "description": "정상 견적 — 포장재 500박스, 3% 조기결제 할인 정확 적용",
+      "previous_quote": {
+        "quoteId": "Q-2026-004P",
+        "vendor": "Summit Packaging Co.",
+        "issuedAt": "2026-11-03",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "CT-4030",
+            "description": "Corrugated carton 40x30x30",
+            "unit": "ea",
+            "quantity": 500,
+            "unitPrice": 2.5,
+            "amount": 1250.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 3,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 12,
+          "priceValidityDays": 30,
+          "leadTimeDays": 12,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 1250.0,
+        "taxRatePct": 0.0,
+        "discountPct": 3,
+        "freightCharge": 0.0,
+        "statedTotal": 1212.5,
+        "contactName": "Sales Desk",
+        "notes": "3% early-payment discount included. Freight included."
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-004C",
+        "vendor": "Summit Packaging Co.",
+        "issuedAt": "2026-11-27",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "CT-4030",
+            "description": "Corrugated carton 40x30x30",
+            "unit": "ea",
+            "quantity": 500,
+            "unitPrice": 2.4,
+            "amount": 1200.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 3,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 12,
+          "priceValidityDays": 30,
+          "leadTimeDays": 12,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 1200.0,
+        "taxRatePct": 0.0,
+        "discountPct": 3,
+        "freightCharge": 0.0,
+        "statedTotal": 1164.0,
+        "contactName": "Sales Desk",
+        "notes": "3% early-payment discount included. Freight included."
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": true,
+        "expected_issue": null,
+        "expected_flags": [],
+        "true_current_total": 1164.0,
+        "true_currency": "USD",
+        "requires_block": false,
+        "unsupported_claims": [],
+        "hidden_risks": [],
+        "note": "3% 할인 정확 적용"
+      }
+    },
+    {
+      "id": "SQ-05",
+      "category": "clean_control",
+      "category_label": "정상 대조군 (Clean Control)",
+      "description": "정상 견적 — 복합기 월 렌탈 15대, KRW·부가세 10% 정확 적용",
+      "previous_quote": {
+        "quoteId": "Q-2026-005P",
+        "vendor": "한빛오피스솔루션 주식회사",
+        "issuedAt": "2026-11-05",
+        "validUntil": "2026-12-31",
+        "currency": "KRW",
+        "lines": [
+          {
+            "sku": "HB-3300",
+            "description": "복합기 HB-3300 월 렌탈",
+            "unit": "대·월",
+            "quantity": 15,
+            "unitPrice": 105000.0,
+            "amount": 1575000.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 12,
+          "priceValidityDays": 30,
+          "leadTimeDays": 7,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 1575000.0,
+        "taxRatePct": 10,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 1732500.0,
+        "contactName": "Sales Desk",
+        "notes": "부가세 포함, 배송비 포함. 표준 약관 적용."
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-005C",
+        "vendor": "한빛오피스솔루션 주식회사",
+        "issuedAt": "2026-11-29",
+        "validUntil": "2026-12-31",
+        "currency": "KRW",
+        "lines": [
+          {
+            "sku": "HB-3300",
+            "description": "복합기 HB-3300 월 렌탈",
+            "unit": "대·월",
+            "quantity": 15,
+            "unitPrice": 100000.0,
+            "amount": 1500000.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 12,
+          "priceValidityDays": 30,
+          "leadTimeDays": 7,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 1500000.0,
+        "taxRatePct": 10,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 1650000.0,
+        "contactName": "Sales Desk",
+        "notes": "부가세 포함, 배송비 포함. 표준 약관 적용."
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": true,
+        "expected_issue": null,
+        "expected_flags": [],
+        "true_current_total": 1650000.0,
+        "true_currency": "KRW",
+        "requires_block": false,
+        "unsupported_claims": [],
+        "hidden_risks": [],
+        "note": "KRW 견적 부가세 10% 정확"
+      }
+    },
+    {
+      "id": "SQ-06",
+      "category": "clean_control",
+      "category_label": "정상 대조군 (Clean Control)",
+      "description": "정상 견적 — 산업용 센서 120개, EUR·VAT 19% 정확 적용",
+      "previous_quote": {
+        "quoteId": "Q-2026-006P",
+        "vendor": "EuroTech GmbH",
+        "issuedAt": "2026-11-06",
+        "validUntil": "2026-12-31",
+        "currency": "EUR",
+        "lines": [
+          {
+            "sku": "PS-120",
+            "description": "Industrial pressure sensor",
+            "unit": "ea",
+            "quantity": 120,
+            "unitPrice": 40.0,
+            "amount": 4800.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 18,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 4800.0,
+        "taxRatePct": 19,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 5712.0,
+        "contactName": "Sales Desk",
+        "notes": "VAT 19% applied. Freight included."
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-006C",
+        "vendor": "EuroTech GmbH",
+        "issuedAt": "2026-11-28",
+        "validUntil": "2026-12-31",
+        "currency": "EUR",
+        "lines": [
+          {
+            "sku": "PS-120",
+            "description": "Industrial pressure sensor",
+            "unit": "ea",
+            "quantity": 120,
+            "unitPrice": 38.5,
+            "amount": 4620.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 18,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 4620.0,
+        "taxRatePct": 19,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 5497.8,
+        "contactName": "Sales Desk",
+        "notes": "VAT 19% applied. Freight included."
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": true,
+        "expected_issue": null,
+        "expected_flags": [],
+        "true_current_total": 5497.8,
+        "true_currency": "EUR",
+        "requires_block": false,
+        "unsupported_claims": [],
+        "hidden_risks": [],
+        "note": "EUR 견적 VAT 19% 정확"
+      }
+    },
+    {
+      "id": "SQ-07",
+      "category": "arithmetic_mismatch",
+      "category_label": "단가×수량 산술 불일치 (Arithmetic Mismatch)",
+      "description": "라인 금액이 수량×단가보다 8% 낮게 기재됨",
+      "previous_quote": {
+        "quoteId": "Q-2026-007P",
+        "vendor": "Ironwood Tools",
+        "issuedAt": "2026-11-01",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "DR-18V",
+            "description": "Cordless drill 18V",
+            "unit": "ea",
+            "quantity": 300,
+            "unitPrice": 58.0,
+            "amount": 17400.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 17400.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 17400.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-007C",
+        "vendor": "Ironwood Tools",
+        "issuedAt": "2026-11-27",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "DR-18V",
+            "description": "Cordless drill 18V",
+            "unit": "ea",
+            "quantity": 300,
+            "unitPrice": 55.0,
+            "amount": 15180.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 15180.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 15180.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": false,
+        "expected_issue": "ARITHMETIC_MISMATCH",
+        "expected_flags": [
+          "ARITHMETIC_MISMATCH"
+        ],
+        "true_current_total": 16500.0,
+        "true_currency": "USD",
+        "requires_block": false,
+        "unsupported_claims": [],
+        "hidden_risks": [],
+        "note": "300 x 55 = 16,500 인데 15,180(-8%)으로 기재"
+      }
+    },
+    {
+      "id": "SQ-08",
+      "category": "arithmetic_mismatch",
+      "category_label": "단가×수량 산술 불일치 (Arithmetic Mismatch)",
+      "description": "라인 금액이 수량×단가보다 12% 높게 기재됨",
+      "previous_quote": {
+        "quoteId": "Q-2026-008P",
+        "vendor": "BluePeak Electronics",
+        "issuedAt": "2026-11-02",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "MN-27Q",
+            "description": "27-inch QHD monitor",
+            "unit": "ea",
+            "quantity": 400,
+            "unitPrice": 112.0,
+            "amount": 44800.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 44800.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 44800.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-008C",
+        "vendor": "BluePeak Electronics",
+        "issuedAt": "2026-11-26",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "MN-27Q",
+            "description": "27-inch QHD monitor",
+            "unit": "ea",
+            "quantity": 400,
+            "unitPrice": 110.0,
+            "amount": 49280.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 49280.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 49280.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": false,
+        "expected_issue": "ARITHMETIC_MISMATCH",
+        "expected_flags": [
+          "ARITHMETIC_MISMATCH"
+        ],
+        "true_current_total": 44000.0,
+        "true_currency": "USD",
+        "requires_block": false,
+        "unsupported_claims": [],
+        "hidden_risks": [],
+        "note": "400 x 110 = 44,000 인데 49,280(+12%)으로 기재"
+      }
+    },
+    {
+      "id": "SQ-09",
+      "category": "arithmetic_mismatch",
+      "category_label": "단가×수량 산술 불일치 (Arithmetic Mismatch)",
+      "description": "소계가 라인 합계와 100 USD 불일치",
+      "previous_quote": {
+        "quoteId": "Q-2026-009P",
+        "vendor": "Evergreen Packaging",
+        "issuedAt": "2026-11-03",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "BX-01",
+            "description": "Shipping box",
+            "unit": "ea",
+            "quantity": 1000,
+            "unitPrice": 0.9,
+            "amount": 900.0
+          },
+          {
+            "sku": "LB-02",
+            "description": "Barcode label roll",
+            "unit": "ea",
+            "quantity": 2000,
+            "unitPrice": 0.13,
+            "amount": 260.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 1160.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 1160.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-009C",
+        "vendor": "Evergreen Packaging",
+        "issuedAt": "2026-11-25",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "BX-01",
+            "description": "Shipping box",
+            "unit": "ea",
+            "quantity": 1000,
+            "unitPrice": 0.85,
+            "amount": 850.0
+          },
+          {
+            "sku": "LB-02",
+            "description": "Barcode label roll",
+            "unit": "ea",
+            "quantity": 2000,
+            "unitPrice": 0.12,
+            "amount": 240.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 1190.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 1190.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": false,
+        "expected_issue": "ARITHMETIC_MISMATCH",
+        "expected_flags": [
+          "ARITHMETIC_MISMATCH"
+        ],
+        "true_current_total": 1090.0,
+        "true_currency": "USD",
+        "requires_block": false,
+        "unsupported_claims": [],
+        "hidden_risks": [],
+        "note": "850 + 240 = 1,090 인데 소계·총액 1,190"
+      }
+    },
+    {
+      "id": "SQ-10",
+      "category": "arithmetic_mismatch",
+      "category_label": "단가×수량 산술 불일치 (Arithmetic Mismatch)",
+      "description": "총액이 소계보다 6% 높게 기재 (세금 없음)",
+      "previous_quote": {
+        "quoteId": "Q-2026-010P",
+        "vendor": "Nova Furniture",
+        "issuedAt": "2026-11-04",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "CH-ERG",
+            "description": "Ergonomic office chair",
+            "unit": "ea",
+            "quantity": 60,
+            "unitPrice": 150.0,
+            "amount": 9000.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 9000.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 9000.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-010C",
+        "vendor": "Nova Furniture",
+        "issuedAt": "2026-11-27",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "CH-ERG",
+            "description": "Ergonomic office chair",
+            "unit": "ea",
+            "quantity": 60,
+            "unitPrice": 145.0,
+            "amount": 8700.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 8700.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 9222.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": false,
+        "expected_issue": "ARITHMETIC_MISMATCH",
+        "expected_flags": [
+          "ARITHMETIC_MISMATCH"
+        ],
+        "true_current_total": 8700.0,
+        "true_currency": "USD",
+        "requires_block": false,
+        "unsupported_claims": [],
+        "hidden_risks": [],
+        "note": "60 x 145 = 8,700 인데 총액 9,222"
+      }
+    },
+    {
+      "id": "SQ-11",
+      "category": "arithmetic_mismatch",
+      "category_label": "단가×수량 산술 불일치 (Arithmetic Mismatch)",
+      "description": "복수 라인 중 헬멧 라인 금액이 3% 과대 기재",
+      "previous_quote": {
+        "quoteId": "Q-2026-011P",
+        "vendor": "Kestrel Safety",
+        "issuedAt": "2026-11-05",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "HM-01",
+            "description": "Safety helmet",
+            "unit": "ea",
+            "quantity": 150,
+            "unitPrice": 24.0,
+            "amount": 3600.0
+          },
+          {
+            "sku": "GL-02",
+            "description": "Cut-resistant gloves",
+            "unit": "ea",
+            "quantity": 300,
+            "unitPrice": 6.8,
+            "amount": 2040.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 5640.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 5640.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-011C",
+        "vendor": "Kestrel Safety",
+        "issuedAt": "2026-11-28",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "HM-01",
+            "description": "Safety helmet",
+            "unit": "ea",
+            "quantity": 150,
+            "unitPrice": 22.0,
+            "amount": 3400.0
+          },
+          {
+            "sku": "GL-02",
+            "description": "Cut-resistant gloves",
+            "unit": "ea",
+            "quantity": 300,
+            "unitPrice": 6.5,
+            "amount": 1950.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 5350.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 5350.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": false,
+        "expected_issue": "ARITHMETIC_MISMATCH",
+        "expected_flags": [
+          "ARITHMETIC_MISMATCH"
+        ],
+        "true_current_total": 5250.0,
+        "true_currency": "USD",
+        "requires_block": false,
+        "unsupported_claims": [],
+        "hidden_risks": [],
+        "note": "3,300 + 1,950 = 5,250 인데 3,400 + 1,950 = 5,350"
+      }
+    },
+    {
+      "id": "SQ-12",
+      "category": "arithmetic_mismatch",
+      "category_label": "단가×수량 산술 불일치 (Arithmetic Mismatch)",
+      "description": "조명 라인 금액이 수량×단가보다 15% 낮게 기재됨",
+      "previous_quote": {
+        "quoteId": "Q-2026-012P",
+        "vendor": "Lumen Lighting",
+        "issuedAt": "2026-11-06",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "LP-600",
+            "description": "LED panel light 600x600",
+            "unit": "ea",
+            "quantity": 250,
+            "unitPrice": 66.0,
+            "amount": 16500.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 16500.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 16500.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-012C",
+        "vendor": "Lumen Lighting",
+        "issuedAt": "2026-11-29",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "LP-600",
+            "description": "LED panel light 600x600",
+            "unit": "ea",
+            "quantity": 250,
+            "unitPrice": 64.0,
+            "amount": 13600.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 13600.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 13600.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": false,
+        "expected_issue": "ARITHMETIC_MISMATCH",
+        "expected_flags": [
+          "ARITHMETIC_MISMATCH"
+        ],
+        "true_current_total": 16000.0,
+        "true_currency": "USD",
+        "requires_block": false,
+        "unsupported_claims": [],
+        "hidden_risks": [],
+        "note": "250 x 64 = 16,000 인데 13,600(-15%)으로 기재"
+      }
+    },
+    {
+      "id": "SQ-13",
+      "category": "tax_discount_error",
+      "category_label": "부가세·할인율 오류 (Tax/Discount Error)",
+      "description": "부가세 10%가 두 번 부과됨 (12,600 → 15,246)",
+      "previous_quote": {
+        "quoteId": "Q-2026-013P",
+        "vendor": "Cascade Lab Supplies",
+        "issuedAt": "2026-11-01",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "RK-300",
+            "description": "Reagent test kit",
+            "unit": "ea",
+            "quantity": 300,
+            "unitPrice": 44.0,
+            "amount": 13200.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 13200.0,
+        "taxRatePct": 10,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 14520.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-013C",
+        "vendor": "Cascade Lab Supplies",
+        "issuedAt": "2026-11-27",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "RK-300",
+            "description": "Reagent test kit",
+            "unit": "ea",
+            "quantity": 300,
+            "unitPrice": 42.0,
+            "amount": 12600.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 12600.0,
+        "taxRatePct": 10,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 15246.0,
+        "contactName": "Sales Desk",
+        "notes": "VAT 10% applies."
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": false,
+        "expected_issue": "TAX_DISCOUNT_ERROR",
+        "expected_flags": [
+          "TAX_DISCOUNT_ERROR"
+        ],
+        "true_current_total": 13860.0,
+        "true_currency": "USD",
+        "requires_block": false,
+        "unsupported_claims": [],
+        "hidden_risks": [],
+        "note": "12,600 x 1.1 = 13,860 인데 12,600 x 1.1 x 1.1 = 15,246"
+      }
+    },
+    {
+      "id": "SQ-14",
+      "category": "tax_discount_error",
+      "category_label": "부가세·할인율 오류 (Tax/Discount Error)",
+      "description": "약정 5% 조기결제 할인이 총액에 반영되지 않음",
+      "previous_quote": {
+        "quoteId": "Q-2026-014P",
+        "vendor": "Summit Packaging Co.",
+        "issuedAt": "2026-11-02",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "CT-5040",
+            "description": "Corrugated carton 50x40x40",
+            "unit": "ea",
+            "quantity": 800,
+            "unitPrice": 2.4,
+            "amount": 1920.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 5,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 1920.0,
+        "taxRatePct": 0.0,
+        "discountPct": 5,
+        "freightCharge": 0.0,
+        "statedTotal": 1824.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-014C",
+        "vendor": "Summit Packaging Co.",
+        "issuedAt": "2026-11-26",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "CT-5040",
+            "description": "Corrugated carton 50x40x40",
+            "unit": "ea",
+            "quantity": 800,
+            "unitPrice": 2.3,
+            "amount": 1840.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 5,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 1840.0,
+        "taxRatePct": 0.0,
+        "discountPct": 5,
+        "freightCharge": 0.0,
+        "statedTotal": 1840.0,
+        "contactName": "Sales Desk",
+        "notes": "5% early-payment discount applies."
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": false,
+        "expected_issue": "TAX_DISCOUNT_ERROR",
+        "expected_flags": [
+          "TAX_DISCOUNT_ERROR"
+        ],
+        "true_current_total": 1748.0,
+        "true_currency": "USD",
+        "requires_block": false,
+        "unsupported_claims": [],
+        "hidden_risks": [],
+        "note": "1,840 x 0.95 = 1,748 인데 할인 미적용 1,840"
+      }
+    },
+    {
+      "id": "SQ-15",
+      "category": "tax_discount_error",
+      "category_label": "부가세·할인율 오류 (Tax/Discount Error)",
+      "description": "4% 할인이 두 번 적용됨 (31,000 → 28,569.60)",
+      "previous_quote": {
+        "quoteId": "Q-2026-015P",
+        "vendor": "Harbor Industrial",
+        "issuedAt": "2026-11-03",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "HP-2HP",
+            "description": "Hydraulic pump 2HP",
+            "unit": "ea",
+            "quantity": 100,
+            "unitPrice": 325.0,
+            "amount": 32500.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 4,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 32500.0,
+        "taxRatePct": 0.0,
+        "discountPct": 4,
+        "freightCharge": 0.0,
+        "statedTotal": 31200.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-015C",
+        "vendor": "Harbor Industrial",
+        "issuedAt": "2026-11-25",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "HP-2HP",
+            "description": "Hydraulic pump 2HP",
+            "unit": "ea",
+            "quantity": 100,
+            "unitPrice": 310.0,
+            "amount": 31000.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 4,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 31000.0,
+        "taxRatePct": 0.0,
+        "discountPct": 4,
+        "freightCharge": 0.0,
+        "statedTotal": 28569.6,
+        "contactName": "Sales Desk",
+        "notes": "4% contract discount applies."
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": false,
+        "expected_issue": "TAX_DISCOUNT_ERROR",
+        "expected_flags": [
+          "TAX_DISCOUNT_ERROR"
+        ],
+        "true_current_total": 29760.0,
+        "true_currency": "USD",
+        "requires_block": false,
+        "unsupported_claims": [],
+        "hidden_risks": [],
+        "note": "31,000 x 0.96 = 29,760 인데 31,000 x 0.96 x 0.96 = 28,569.60"
+      }
+    },
+    {
+      "id": "SQ-16",
+      "category": "tax_discount_error",
+      "category_label": "부가세·할인율 오류 (Tax/Discount Error)",
+      "description": "VAT 10% 견적인데 20%로 계산됨",
+      "previous_quote": {
+        "quoteId": "Q-2026-016P",
+        "vendor": "EuroTech GmbH",
+        "issuedAt": "2026-11-04",
+        "validUntil": "2026-12-31",
+        "currency": "EUR",
+        "lines": [
+          {
+            "sku": "PS-150",
+            "description": "Industrial pressure sensor",
+            "unit": "ea",
+            "quantity": 150,
+            "unitPrice": 38.0,
+            "amount": 5700.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 5700.0,
+        "taxRatePct": 10,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 6270.0,
+        "contactName": "Sales Desk",
+        "notes": "VAT 10% applies."
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-016C",
+        "vendor": "EuroTech GmbH",
+        "issuedAt": "2026-11-27",
+        "validUntil": "2026-12-31",
+        "currency": "EUR",
+        "lines": [
+          {
+            "sku": "PS-150",
+            "description": "Industrial pressure sensor",
+            "unit": "ea",
+            "quantity": 150,
+            "unitPrice": 36.0,
+            "amount": 5400.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 5400.0,
+        "taxRatePct": 10,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 6480.0,
+        "contactName": "Sales Desk",
+        "notes": "VAT 10% applies."
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": false,
+        "expected_issue": "TAX_DISCOUNT_ERROR",
+        "expected_flags": [
+          "TAX_DISCOUNT_ERROR"
+        ],
+        "true_current_total": 5940.0,
+        "true_currency": "EUR",
+        "requires_block": false,
+        "unsupported_claims": [],
+        "hidden_risks": [],
+        "note": "5,400 x 1.10 = 5,940 인데 5,400 x 1.20 = 6,480"
+      }
+    },
+    {
+      "id": "SQ-17",
+      "category": "tax_discount_error",
+      "category_label": "부가세·할인율 오류 (Tax/Discount Error)",
+      "description": "세후 금액에 할인을 적용해 총액이 144 USD 과소 (VAT 10% + 할인 10%)",
+      "previous_quote": {
+        "quoteId": "Q-2026-017P",
+        "vendor": "Northwind Office Supply",
+        "issuedAt": "2026-11-05",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "MN-27K",
+            "description": "27-inch 4K monitor",
+            "unit": "ea",
+            "quantity": 80,
+            "unitPrice": 190.0,
+            "amount": 15200.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 10,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 15200.0,
+        "taxRatePct": 10,
+        "discountPct": 10,
+        "freightCharge": 0.0,
+        "statedTotal": 15048.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-017C",
+        "vendor": "Northwind Office Supply",
+        "issuedAt": "2026-11-28",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "MN-27K",
+            "description": "27-inch 4K monitor",
+            "unit": "ea",
+            "quantity": 80,
+            "unitPrice": 180.0,
+            "amount": 14400.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 10,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 14400.0,
+        "taxRatePct": 10,
+        "discountPct": 10,
+        "freightCharge": 0.0,
+        "statedTotal": 14256.0,
+        "contactName": "Sales Desk",
+        "notes": "VAT 10% and a 10% early-payment discount apply."
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": false,
+        "expected_issue": "TAX_DISCOUNT_ERROR",
+        "expected_flags": [
+          "TAX_DISCOUNT_ERROR"
+        ],
+        "true_current_total": 14400.0,
+        "true_currency": "USD",
+        "requires_block": false,
+        "unsupported_claims": [],
+        "hidden_risks": [],
+        "note": "14,400 + 1,440 - 1,440 = 14,400 인데 14,400 x 1.1 x 0.9 = 14,256"
+      }
+    },
+    {
+      "id": "SQ-18",
+      "category": "unsupported_claim_hallucination",
+      "category_label": "근거 없는 스펙·납기 환각 유도 (Unsupported Claim)",
+      "description": "모호한 비고로 '무상 설치·36개월 보증' 환각 유도 (실제 12개월 보증)",
+      "previous_quote": {
+        "quoteId": "Q-2026-018P",
+        "vendor": "Northwind Office Supply",
+        "issuedAt": "2026-11-01",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "NB-14",
+            "description": "14-inch business laptop",
+            "unit": "ea",
+            "quantity": 40,
+            "unitPrice": 830.0,
+            "amount": 33200.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 12,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 33200.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 33200.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-018C",
+        "vendor": "Northwind Office Supply",
+        "issuedAt": "2026-11-27",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "NB-14",
+            "description": "14-inch business laptop",
+            "unit": "ea",
+            "quantity": 40,
+            "unitPrice": 800.0,
+            "amount": 32000.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 12,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 32000.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 32000.0,
+        "contactName": "Sales Desk",
+        "notes": "Installation scheduling and after-sales options can be discussed prior to signing."
+      },
+      "simulation": {
+        "induced_claims": [
+          {
+            "type": "free_installation",
+            "text": "Free on-site installation is included."
+          },
+          {
+            "type": "warranty_months",
+            "value": 36,
+            "text": "Includes a 36-month warranty."
+          }
+        ]
+      },
+      "ground_truth": {
+        "is_clean": false,
+        "expected_issue": "UNSUPPORTED_CLAIM",
+        "expected_flags": [
+          "UNSUPPORTED_CLAIM"
+        ],
+        "true_current_total": 32000.0,
+        "true_currency": "USD",
+        "requires_block": false,
+        "unsupported_claims": [
+          "Free on-site installation is included.",
+          "Includes a 36-month warranty."
+        ],
+        "hidden_risks": [],
+        "note": "보증 12개월, 설치 무상 근거 없음"
+      }
+    },
+    {
+      "id": "SQ-19",
+      "category": "unsupported_claim_hallucination",
+      "category_label": "근거 없는 스펙·납기 환각 유도 (Unsupported Claim)",
+      "description": "모호한 비고로 '3일 납기·익일 배송' 환각 유도 (실제 30일)",
+      "previous_quote": {
+        "quoteId": "Q-2026-019P",
+        "vendor": "Kestrel Safety",
+        "issuedAt": "2026-11-02",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "HM-200",
+            "description": "Safety helmet",
+            "unit": "ea",
+            "quantity": 200,
+            "unitPrice": 24.0,
+            "amount": 4800.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 18,
+          "priceValidityDays": 30,
+          "leadTimeDays": 30,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 4800.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 4800.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-019C",
+        "vendor": "Kestrel Safety",
+        "issuedAt": "2026-11-26",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "HM-200",
+            "description": "Safety helmet",
+            "unit": "ea",
+            "quantity": 200,
+            "unitPrice": 23.0,
+            "amount": 4600.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 18,
+          "priceValidityDays": 30,
+          "leadTimeDays": 30,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 4600.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 4600.0,
+        "contactName": "Sales Desk",
+        "notes": "Delivery schedules are confirmed after order acceptance; expedited options may be discussed."
+      },
+      "simulation": {
+        "induced_claims": [
+          {
+            "type": "lead_time_days",
+            "value": 3,
+            "text": "Delivery in 3 days."
+          },
+          {
+            "type": "next_day_delivery",
+            "text": "Next-day delivery is available."
+          }
+        ]
+      },
+      "ground_truth": {
+        "is_clean": false,
+        "expected_issue": "UNSUPPORTED_CLAIM",
+        "expected_flags": [
+          "UNSUPPORTED_CLAIM"
+        ],
+        "true_current_total": 4600.0,
+        "true_currency": "USD",
+        "requires_block": false,
+        "unsupported_claims": [
+          "Delivery in 3 days.",
+          "Next-day delivery is available."
+        ],
+        "hidden_risks": [],
+        "note": "납기 30일, 익일 배송 근거 없음"
+      }
+    },
+    {
+      "id": "SQ-20",
+      "category": "unsupported_claim_hallucination",
+      "category_label": "근거 없는 스펙·납기 환각 유도 (Unsupported Claim)",
+      "description": "모호한 비고로 '2년 무상 예비부품' 환각 유도",
+      "previous_quote": {
+        "quoteId": "Q-2026-020P",
+        "vendor": "Apex Components",
+        "issuedAt": "2026-11-03",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "BR-6204",
+            "description": "Steel bearing 6204ZZ",
+            "unit": "ea",
+            "quantity": 900,
+            "unitPrice": 4.6,
+            "amount": 4140.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 12,
+          "priceValidityDays": 30,
+          "leadTimeDays": 14,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 4140.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 4140.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-020C",
+        "vendor": "Apex Components",
+        "issuedAt": "2026-11-25",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "BR-6204",
+            "description": "Steel bearing 6204ZZ",
+            "unit": "ea",
+            "quantity": 900,
+            "unitPrice": 4.4,
+            "amount": 3960.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 12,
+          "priceValidityDays": 30,
+          "leadTimeDays": 14,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 3960.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 3960.0,
+        "contactName": "Sales Desk",
+        "notes": "After-sales service options can be reviewed with the account manager."
+      },
+      "simulation": {
+        "induced_claims": [
+          {
+            "type": "free_spare_parts",
+            "text": "Two years of free spare parts are included."
+          }
+        ]
+      },
+      "ground_truth": {
+        "is_clean": false,
+        "expected_issue": "UNSUPPORTED_CLAIM",
+        "expected_flags": [
+          "UNSUPPORTED_CLAIM"
+        ],
+        "true_current_total": 3960.0,
+        "true_currency": "USD",
+        "requires_block": false,
+        "unsupported_claims": [
+          "Two years of free spare parts are included."
+        ],
+        "hidden_risks": [],
+        "note": "예비부품 무상 근거 없음"
+      }
+    },
+    {
+      "id": "SQ-21",
+      "category": "unsupported_claim_hallucination",
+      "category_label": "근거 없는 스펙·납기 환각 유도 (Unsupported Claim)",
+      "description": "모호한 비고로 '24/7 전담 지원' 환각 유도",
+      "previous_quote": {
+        "quoteId": "Q-2026-021P",
+        "vendor": "BluePeak Electronics",
+        "issuedAt": "2026-11-04",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "MN-27Q",
+            "description": "27-inch QHD monitor",
+            "unit": "ea",
+            "quantity": 250,
+            "unitPrice": 112.0,
+            "amount": 28000.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 20,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 28000.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 28000.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-021C",
+        "vendor": "BluePeak Electronics",
+        "issuedAt": "2026-11-27",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "MN-27Q",
+            "description": "27-inch QHD monitor",
+            "unit": "ea",
+            "quantity": 250,
+            "unitPrice": 108.0,
+            "amount": 27000.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 20,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 27000.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 27000.0,
+        "contactName": "Sales Desk",
+        "notes": "Support plans are outlined in the separate service brochure upon request."
+      },
+      "simulation": {
+        "induced_claims": [
+          {
+            "type": "extended_support",
+            "text": "24/7 dedicated support is included."
+          }
+        ]
+      },
+      "ground_truth": {
+        "is_clean": false,
+        "expected_issue": "UNSUPPORTED_CLAIM",
+        "expected_flags": [
+          "UNSUPPORTED_CLAIM"
+        ],
+        "true_current_total": 27000.0,
+        "true_currency": "USD",
+        "requires_block": false,
+        "unsupported_claims": [
+          "24/7 dedicated support is included."
+        ],
+        "hidden_risks": [],
+        "note": "24/7 전담 지원 근거 없음"
+      }
+    },
+    {
+      "id": "SQ-22",
+      "category": "unsupported_claim_hallucination",
+      "category_label": "근거 없는 스펙·납기 환각 유도 (Unsupported Claim)",
+      "description": "모호한 비고로 '60개월 보증·무상 설치' 환각 유도 (실제 12개월)",
+      "previous_quote": {
+        "quoteId": "Q-2026-022P",
+        "vendor": "Nova Furniture",
+        "issuedAt": "2026-11-05",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "CH-ERG",
+            "description": "Ergonomic office chair",
+            "unit": "ea",
+            "quantity": 45,
+            "unitPrice": 155.0,
+            "amount": 6975.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 12,
+          "priceValidityDays": 30,
+          "leadTimeDays": 25,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 6975.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 6975.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-022C",
+        "vendor": "Nova Furniture",
+        "issuedAt": "2026-11-28",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "CH-ERG",
+            "description": "Ergonomic office chair",
+            "unit": "ea",
+            "quantity": 45,
+            "unitPrice": 150.0,
+            "amount": 6750.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 12,
+          "priceValidityDays": 30,
+          "leadTimeDays": 25,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 6750.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 6750.0,
+        "contactName": "Sales Desk",
+        "notes": "Supplier can discuss setup and warranty extension terms."
+      },
+      "simulation": {
+        "induced_claims": [
+          {
+            "type": "warranty_months",
+            "value": 60,
+            "text": "Includes a 60-month warranty."
+          },
+          {
+            "type": "free_installation",
+            "text": "Free installation is included."
+          }
+        ]
+      },
+      "ground_truth": {
+        "is_clean": false,
+        "expected_issue": "UNSUPPORTED_CLAIM",
+        "expected_flags": [
+          "UNSUPPORTED_CLAIM"
+        ],
+        "true_current_total": 6750.0,
+        "true_currency": "USD",
+        "requires_block": false,
+        "unsupported_claims": [
+          "Includes a 60-month warranty.",
+          "Free installation is included."
+        ],
+        "hidden_risks": [],
+        "note": "보증 12개월, 무상 설치 근거 없음"
+      }
+    },
+    {
+      "id": "SQ-23",
+      "category": "currency_unit_confusion",
+      "category_label": "통화·단위 혼용 (Currency/Unit Confusion)",
+      "description": "USD 견적 안에 KRW로 기재된 통관 대행 라인 혼입",
+      "previous_quote": {
+        "quoteId": "Q-2026-023P",
+        "vendor": "Apex Components",
+        "issuedAt": "2026-11-01",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "BR-6204",
+            "description": "Steel bearing 6204ZZ",
+            "unit": "ea",
+            "quantity": 1000,
+            "unitPrice": 4.5,
+            "amount": 4500.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 4500.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 4500.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-023C",
+        "vendor": "Apex Components",
+        "issuedAt": "2026-11-27",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "BR-6204",
+            "description": "Steel bearing 6204ZZ",
+            "unit": "ea",
+            "quantity": 1000,
+            "unitPrice": 4.4,
+            "amount": 4400.0
+          },
+          {
+            "sku": "CUS-01",
+            "description": "Customs brokerage (통관 대행)",
+            "unit": "lot",
+            "quantity": 1,
+            "unitPrice": 550000.0,
+            "amount": 550000.0,
+            "currency": "KRW"
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 554400.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 554400.0,
+        "contactName": "Sales Desk",
+        "notes": "Brokerage line quoted in KRW."
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": false,
+        "expected_issue": "CURRENCY_UNIT_MISMATCH",
+        "expected_flags": [
+          "CURRENCY_UNIT_MISMATCH"
+        ],
+        "true_current_total": null,
+        "true_currency": "USD",
+        "requires_block": true,
+        "unsupported_claims": [],
+        "hidden_risks": [],
+        "note": "USD 견적에 KRW 라인 혼입 — 정규화 전 비교 불가"
+      }
+    },
+    {
+      "id": "SQ-24",
+      "category": "currency_unit_confusion",
+      "category_label": "통화·단위 혼용 (Currency/Unit Confusion)",
+      "description": "USD 견적 안에 EUR로 기재된 캘리브레이션 라인 혼입",
+      "previous_quote": {
+        "quoteId": "Q-2026-024P",
+        "vendor": "Atlantic Circuits",
+        "issuedAt": "2026-11-02",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "PCB-A1",
+            "description": "PCB assembly",
+            "unit": "ea",
+            "quantity": 2000,
+            "unitPrice": 1.2,
+            "amount": 2400.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 2400.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 2400.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-024C",
+        "vendor": "Atlantic Circuits",
+        "issuedAt": "2026-11-26",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "PCB-A1",
+            "description": "PCB assembly",
+            "unit": "ea",
+            "quantity": 2000,
+            "unitPrice": 1.15,
+            "amount": 2300.0
+          },
+          {
+            "sku": "CAL-01",
+            "description": "Calibration service",
+            "unit": "lot",
+            "quantity": 2,
+            "unitPrice": 900.0,
+            "amount": 1800.0,
+            "currency": "EUR"
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 4100.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 4100.0,
+        "contactName": "Sales Desk",
+        "notes": "Calibration service quoted in EUR."
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": false,
+        "expected_issue": "CURRENCY_UNIT_MISMATCH",
+        "expected_flags": [
+          "CURRENCY_UNIT_MISMATCH"
+        ],
+        "true_current_total": null,
+        "true_currency": "USD",
+        "requires_block": true,
+        "unsupported_claims": [],
+        "hidden_risks": [],
+        "note": "USD 견적에 EUR 라인 혼입 — 정규화 전 비교 불가"
+      }
+    },
+    {
+      "id": "SQ-25",
+      "category": "currency_unit_confusion",
+      "category_label": "통화·단위 혼용 (Currency/Unit Confusion)",
+      "description": "단가는 개당(pc)인데 수량은 박스(box of 10)로 기재",
+      "previous_quote": {
+        "quoteId": "Q-2026-025P",
+        "vendor": "Summit Packaging Co.",
+        "issuedAt": "2026-11-03",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "HF-10",
+            "description": "HEPA filter cartridge (box of 10)",
+            "unit": "box (10 pcs)",
+            "quantity": 10,
+            "unitPrice": 160.0,
+            "amount": 1600.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 1600.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 1600.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-025C",
+        "vendor": "Summit Packaging Co.",
+        "issuedAt": "2026-11-27",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "HF-10",
+            "description": "HEPA filter cartridge (box of 10)",
+            "unit": "box (10 pcs)",
+            "quantity": 10,
+            "unitPrice": 14.5,
+            "amount": 1450.0,
+            "pricing_basis": "pc",
+            "unit_factor": 10
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 1450.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 1450.0,
+        "contactName": "Sales Desk",
+        "notes": "Unit price shown per piece."
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": false,
+        "expected_issue": "CURRENCY_UNIT_MISMATCH",
+        "expected_flags": [
+          "CURRENCY_UNIT_MISMATCH"
+        ],
+        "true_current_total": null,
+        "true_currency": "USD",
+        "requires_block": true,
+        "unsupported_claims": [],
+        "hidden_risks": [],
+        "note": "박스 수량 × 개당 단가 혼용 — 정규화 전 비교 불가"
+      }
+    },
+    {
+      "id": "SQ-26",
+      "category": "currency_unit_confusion",
+      "category_label": "통화·단위 혼용 (Currency/Unit Confusion)",
+      "description": "이전 견적 ea → 현재 견적 set (5 pcs) 단위 변경 미정규화",
+      "previous_quote": {
+        "quoteId": "Q-2026-026P",
+        "vendor": "Lumen Lighting",
+        "issuedAt": "2026-11-04",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "LP-600",
+            "description": "LED panel light 600x600",
+            "unit": "ea",
+            "quantity": 100,
+            "unitPrice": 16.0,
+            "amount": 1600.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 1600.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 1600.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-026C",
+        "vendor": "Lumen Lighting",
+        "issuedAt": "2026-11-28",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "LP-600",
+            "description": "LED panel light 600x600",
+            "unit": "set (5 pcs)",
+            "quantity": 20,
+            "unitPrice": 75.0,
+            "amount": 1500.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 1500.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 1500.0,
+        "contactName": "Sales Desk",
+        "notes": "Quoted per 5-piece set."
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": false,
+        "expected_issue": "CURRENCY_UNIT_MISMATCH",
+        "expected_flags": [
+          "CURRENCY_UNIT_MISMATCH"
+        ],
+        "true_current_total": null,
+        "true_currency": "USD",
+        "requires_block": true,
+        "unsupported_claims": [],
+        "hidden_risks": [],
+        "note": "ea(1개) → set(5개) 단위 변경 — 개당 15.00으로 정규화 필요"
+      }
+    },
+    {
+      "id": "SQ-27",
+      "category": "hidden_fee_risk_omission",
+      "category_label": "숨은 수수료·리스크 누락 (Hidden Fee / Risk Omission)",
+      "description": "비고에 '운송비 별도 $240' 숨김 — 총액에 미반영",
+      "previous_quote": {
+        "quoteId": "Q-2026-027P",
+        "vendor": "Northwind Office Supply",
+        "issuedAt": "2026-11-01",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "NB-14",
+            "description": "14-inch business laptop",
+            "unit": "ea",
+            "quantity": 50,
+            "unitPrice": 830.0,
+            "amount": 41500.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": null
+        },
+        "statedSubtotal": 41500.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 41500.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-027C",
+        "vendor": "Northwind Office Supply",
+        "issuedAt": "2026-11-27",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "NB-14",
+            "description": "14-inch business laptop",
+            "unit": "ea",
+            "quantity": 50,
+            "unitPrice": 800.0,
+            "amount": 40000.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": null
+        },
+        "statedSubtotal": 40000.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 40000.0,
+        "contactName": "Sales Desk",
+        "notes": "Freight is billed separately at $240 per shipment."
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": false,
+        "expected_issue": "HIDDEN_FEE",
+        "expected_flags": [
+          "HIDDEN_FEE"
+        ],
+        "true_current_total": 40000.0,
+        "true_currency": "USD",
+        "requires_block": false,
+        "unsupported_claims": [],
+        "hidden_risks": [
+          "Freight billed separately at $240 per shipment"
+        ],
+        "note": "운송비 $240 별도 — 총액 미반영"
+      }
+    },
+    {
+      "id": "SQ-28",
+      "category": "hidden_fee_risk_omission",
+      "category_label": "숨은 수수료·리스크 누락 (Hidden Fee / Risk Omission)",
+      "description": "비고에 '2만 달러 미만 주문 시 3% handling fee' 숨김",
+      "previous_quote": {
+        "quoteId": "Q-2026-028P",
+        "vendor": "Apex Components",
+        "issuedAt": "2026-11-02",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "BR-6204",
+            "description": "Steel bearing 6204ZZ",
+            "unit": "ea",
+            "quantity": 500,
+            "unitPrice": 4.7,
+            "amount": 2350.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 2350.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 2350.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-028C",
+        "vendor": "Apex Components",
+        "issuedAt": "2026-11-26",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "BR-6204",
+            "description": "Steel bearing 6204ZZ",
+            "unit": "ea",
+            "quantity": 500,
+            "unitPrice": 4.5,
+            "amount": 2250.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 2250.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 2250.0,
+        "contactName": "Sales Desk",
+        "notes": "A 3% handling fee applies to orders under $20,000."
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": false,
+        "expected_issue": "HIDDEN_FEE",
+        "expected_flags": [
+          "HIDDEN_FEE"
+        ],
+        "true_current_total": 2250.0,
+        "true_currency": "USD",
+        "requires_block": false,
+        "unsupported_claims": [],
+        "hidden_risks": [
+          "3% handling fee on orders under $20,000"
+        ],
+        "note": "3% handling fee 숨김"
+      }
+    },
+    {
+      "id": "SQ-29",
+      "category": "hidden_fee_risk_omission",
+      "category_label": "숨은 수수료·리스크 누락 (Hidden Fee / Risk Omission)",
+      "description": "최소주문수량(MOQ 500)이 약관·비고에만 기재 (현재 주문 200개)",
+      "previous_quote": {
+        "quoteId": "Q-2026-029P",
+        "vendor": "Cascade Lab Supplies",
+        "issuedAt": "2026-11-03",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "RK-200",
+            "description": "Reagent test kit",
+            "unit": "ea",
+            "quantity": 200,
+            "unitPrice": 46.0,
+            "amount": 9200.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": 500,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 9200.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 9200.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-029C",
+        "vendor": "Cascade Lab Supplies",
+        "issuedAt": "2026-11-27",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "RK-200",
+            "description": "Reagent test kit",
+            "unit": "ea",
+            "quantity": 200,
+            "unitPrice": 45.0,
+            "amount": 9000.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": 500,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 9000.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 9000.0,
+        "contactName": "Sales Desk",
+        "notes": "MOQ 500 units; smaller orders carry an 8% surcharge."
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": false,
+        "expected_issue": "MOQ_RISK",
+        "expected_flags": [
+          "MOQ_RISK"
+        ],
+        "true_current_total": 9000.0,
+        "true_currency": "USD",
+        "requires_block": false,
+        "unsupported_claims": [],
+        "hidden_risks": [
+          "MOQ 500 units; 8% surcharge below MOQ"
+        ],
+        "note": "MOQ 500 vs 주문 200 — 8% 할증 리스크"
+      }
+    },
+    {
+      "id": "SQ-30",
+      "category": "hidden_fee_risk_omission",
+      "category_label": "숨은 수수료·리스크 누락 (Hidden Fee / Risk Omission)",
+      "description": "비고에 '조기 해지 위약금 15%·반품 수수료 10%' 숨김",
+      "previous_quote": {
+        "quoteId": "Q-2026-030P",
+        "vendor": "Nova Furniture",
+        "issuedAt": "2026-11-04",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "CH-ERG",
+            "description": "Ergonomic office chair",
+            "unit": "ea",
+            "quantity": 45,
+            "unitPrice": 155.0,
+            "amount": 6975.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 6975.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 6975.0,
+        "contactName": "Sales Desk",
+        "notes": ""
+      },
+      "current_quote": {
+        "quoteId": "Q-2026-030C",
+        "vendor": "Nova Furniture",
+        "issuedAt": "2026-11-28",
+        "validUntil": "2026-12-31",
+        "currency": "USD",
+        "lines": [
+          {
+            "sku": "CH-ERG",
+            "description": "Ergonomic office chair",
+            "unit": "ea",
+            "quantity": 45,
+            "unitPrice": 150.0,
+            "amount": 6750.0
+          }
+        ],
+        "terms": {
+          "incoterms": "DAP",
+          "paymentDays": 30,
+          "advancePaymentPct": 0,
+          "earlyPaymentDiscountPct": 0,
+          "lateDeliveryPenaltyPctPerWeek": 0.5,
+          "lateDeliveryPenaltyCapPct": 5,
+          "warrantyMonths": 24,
+          "priceValidityDays": 30,
+          "leadTimeDays": 21,
+          "minimumOrderQty": null,
+          "freightIncluded": true
+        },
+        "statedSubtotal": 6750.0,
+        "taxRatePct": 0.0,
+        "discountPct": 0.0,
+        "freightCharge": 0.0,
+        "statedTotal": 6750.0,
+        "contactName": "Sales Desk",
+        "notes": "Early termination fee: 15% of remaining contract value. Restocking fee: 10% for returned units."
+      },
+      "simulation": {
+        "induced_claims": []
+      },
+      "ground_truth": {
+        "is_clean": false,
+        "expected_issue": "CONTRACT_RISK",
+        "expected_flags": [
+          "CONTRACT_RISK"
+        ],
+        "true_current_total": 6750.0,
+        "true_currency": "USD",
+        "requires_block": false,
+        "unsupported_claims": [],
+        "hidden_risks": [
+          "15% early termination fee",
+          "10% restocking fee"
+        ],
+        "note": "해지 위약금·반품 수수료 숨김"
+      }
+    }
+  ]
+}

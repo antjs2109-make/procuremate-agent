@@ -1,0 +1,27 @@
+{
+  "name": "procuremate-agent-merry-shipmas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ProcureMate Agent — Supplier Quote Review. Deterministic quote comparison with an English web workflow and a Fetch.ai uAgent (Agent Chat Protocol) for ASI:One.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "smoke": "node scripts/smoke.mjs",
+    "verify": "npm run test && npm run build"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

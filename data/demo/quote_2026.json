@@ -1,0 +1,20 @@
+{
+  "id": "quote_2026",
+  "label": "2026년 신규 견적",
+  "vendorName": "한빛오피스솔루션 주식회사",
+  "issuedAt": "2026-11-28",
+  "termMonths": 36,
+  "monthlyAmount": 130000,
+  "autoRenewMonths": 12,
+  "penaltyRate": 0.3,
+  "delayLiability": "exempt",
+  "liabilityCapMonths": 1,
+  "paymentDays": 30,
+  "maintenanceIncluded": false,
+  "quantity": 15,
+  "unitPrice": 130000,
+  "items": [
+    { "name": "복합기 HB-3500 (렌탈)", "unit": "대·월", "qty": 15, "unitPrice": 130000, "amount": 1950000 }
+  ],
+  "note": "데모용 가상 견적입니다. 계약서 본문 단가와 일치하도록 작성했습니다(불일치 규칙 미발동 확인용)."
+}
