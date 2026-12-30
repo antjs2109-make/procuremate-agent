@@ -15,6 +15,44 @@ Built on the existing ProcureMate quote-comparison prototype. The Fetch.ai agent
 
 ---
 
+## At a glance
+
+| | |
+|---|---|
+| **Live app** | https://merry-shipmas-procuremate.vercel.app — open `/review?sample=1` for a full review with no login |
+| **What it is** | a deterministic supplier-quote review agent: compares a previous and a current quote, separates a **same-scope price increase** from a smaller scope, checks the supplier's arithmetic, flags commercial-term risks, and drafts the clarification e-mail |
+| **Why it can be trusted** | every number is calculated in code (`lib/quote/compare.ts`); the same input always returns the same fingerprint (`89d6177bca01` for the sample); an LLM, if enabled, may only rephrase text that is already complete |
+| **Tested** | **188 automated tests** (92 TypeScript · 47 Python agent · 49 Future AGI adapter) + **15/15 live smoke checks** — see [`docs/RESULTS.md`](docs/RESULTS.md) |
+| **Security & privacy** | no accounts, no database, no stored request bodies, no PII — [`docs/SECURITY_REVIEW.md`](docs/SECURITY_REVIEW.md) · [`docs/PII_AUDIT.md`](docs/PII_AUDIT.md) (0 findings) |
+| **Interfaces** | web workbench · `POST /api/compare` JSON API · Fetch.ai uAgent (Agent Chat Protocol 0.3.0) on Agentverse / ASI:One |
+| **License** | MIT · [`LICENSE`](LICENSE) |
+
+### Reviewer's 3-click tour
+
+1. **Open the result:** https://merry-shipmas-procuremate.vercel.app/review?sample=1 — total **USD 19,590** (−1.4 %),
+   but **+4.8 % on the same scope**; 9 HIGH / 4 MEDIUM / 2 LOW / 1 INFO flags; the supplier's own arithmetic error
+   (stated 1,630 vs 36 × 42.50 = 1,530) is flagged; the draft is labelled *not sent*.
+2. **See the messy real case:** on `/review`, press **Messy real-world sample** — missing SKUs, a VAT line, a
+   stated-amount error, terms missing → reported as “not stated”, never invented.
+3. **Call the API yourself** (no key):
+   ```bash
+   curl -s -X POST https://merry-shipmas-procuremate.vercel.app/api/compare \
+     -H 'content-type: application/json' -d '{"sample":true}' | head -c 600
+   ```
+
+### Documentation index
+
+| Document | What it answers |
+|---|---|
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | components, request flow, calculation model, flag catalogue, agent layer, optional Future AGI adapter |
+| [`docs/RESULTS.md`](docs/RESULTS.md) | measured results: live smoke, 188 tests, sample numbers, Future AGI baseline-vs-guarded table, how to reproduce |
+| [`docs/SECURITY_REVIEW.md`](docs/SECURITY_REVIEW.md) | attack surface, controls, findings (none High/Medium), residual risks, OWASP-style mapping |
+| [`docs/PII_AUDIT.md`](docs/PII_AUDIT.md) | reproducible PII/secret audit over all tracked files → **0 findings** (synthetic `.example` fixtures only) |
+| [`docs/pii_audit.json`](docs/pii_audit.json) | machine-readable audit report |
+| [`DEMO_SCRIPT_60S.md`](DEMO_SCRIPT_60S.md) · [`SUBMISSION_FORM.md`](SUBMISSION_FORM.md) | 60-second demo walkthrough · Merry Shipmas submission text |
+
+---
+
 ## What it does
 
 Procurement teams receive a revised supplier quote and have to work out what changed before signing. ProcureMate compares the previous and the current quote and shows:
@@ -131,7 +169,7 @@ app/
   agent/page.tsx              agent explanation and deployment status
   layout.tsx, globals.css     shared shell and design system
 components/
-  ReviewWorkbench.tsx         input: sample / paste JSON / upload .json
+  ReviewWorkbench.tsx         input: sample / messy sample / paste JSON / upload .json
   ComparisonView.tsx          totals, "why the total moved", line table,
                               flags with evidence, terms, negotiation, PO summary, draft
 lib/
@@ -155,7 +193,22 @@ agent/
   tests/                      47 pytest tests + a real API result fixture
   AGENTVERSE_README.md        agent profile README
   .env.example
-scripts/smoke.mjs             API + page smoke test
+future_agi/                   optional Future AGI adapter (Guard · Observe · Evaluate · Simulate)
+  guard_wrapper.py            pre-display checks: 7 violation codes (arithmetic, tax, claim, currency, fees, MOQ, contract)
+  observe_tracer.py           latency / token / guard traces → JSONL
+  eval_suite.py               factuality, arithmetic accuracy, risk recall, false-positive rate
+  simulate_runner.py          baseline vs guarded over data/synthetic_quotes_30.json
+  config.py                   ENABLE_FUTURE_AGI=false by default
+tests/
+  test_future_agi_adapter.py  49 pytest tests for the adapter
+data/
+  synthetic_quotes_30.json    30 labeled cases in 6 categories (used by the adapter)
+  demo/                       reused Korean contract demo data
+scripts/
+  smoke.mjs                   live API + page smoke test (15 checks)
+  pii_audit.py                PII / secret audit over tracked files
+docs/
+  ARCHITECTURE.md · RESULTS.md · SECURITY_REVIEW.md · PII_AUDIT.md · pii_audit.json
 ```
 
 ---
@@ -260,15 +313,18 @@ The response is `{ ok: true, result }`, where `result` contains `totals`, `lines
 
 ## Verification (this build)
 
-Run and observed on 2026-12-17:
+Run and observed on 2026-12-17; **re-run on 2026-12-31** (KST) — full table and commands in [`docs/RESULTS.md`](docs/RESULTS.md).
 
 | Check | Command | Result |
 | --- | --- | --- |
-| TypeScript unit tests | `npm test` | 5 engine files + 2 quote files, **92 passed** (62 reused + 30 new) |
-| Type check + production build | `npm run build` | Passed; routes `/`, `/review`, `/agent`, `/api/compare` |
-| API smoke test | `npm run smoke` | GET schema, sample comparison, determinism, three error paths, pages — all pass |
-| Determinism | two identical sample requests | same `determinismHash` (`89d6177bca01`); timestamps differ |
-| Python unit tests | `pytest -q` in `agent/` | **47 passed** (parser, renderer, HTTP client, service, LLM guard, module wiring) |
+| TypeScript unit tests | `npm test` (`npx vitest run`) | 7 files, **92 passed** (62 reused engine + 30 new quote layer) — 2026-12-31: 92/92 |
+| Type check + production build | `npm run build` | Passed; routes `/`, `/review`, `/agent`, `/api/compare` — 2026-12-31: passed |
+| API smoke test (live) | `BASE_URL=https://merry-shipmas-procuremate.vercel.app npm run smoke` | **15/15 checks passed** against the live deployment — 2026-12-31 |
+| Determinism | two identical sample requests | same `determinismHash` (`89d6177bca01`); messy sample `3a88b9aa999e`; timestamps differ |
+| Python unit tests | `pytest -q` in `agent/` | **47 passed** (parser, renderer, HTTP client, service, LLM guard, module wiring) — 2026-12-31: 47/47 |
+| Future AGI adapter tests | `pytest -q tests` | **49 passed** (offline, deterministic) — 2026-12-31: 49/49 |
+| Future AGI simulate | `python -m future_agi.simulate_runner --json` | 30 cases: arithmetic accuracy 0.50 → 1.00, risk-detection recall 0 → 100 %, false positives 0 % |
+| PII / secret audit | `python3 scripts/pii_audit.py` | **0 findings** over 75 tracked files — [`docs/PII_AUDIT.md`](docs/PII_AUDIT.md) |
 | Python compile | `python -m compileall .` | Passed |
 | Agent ↔ API integration | `python preview.py "sample" --follow-up email` | Review and draft returned from the live API |
 
@@ -314,10 +370,11 @@ The full profile README, including input format, comparison scope, calculation m
 - **No purchase is approved, no supplier is selected and no message is sent.** The draft is text to copy.
 - Sample quotes are synthetic and marked as such.
 
-## Submission status (updated 2026-12-20)
+## Submission status (updated 2026-12-31)
 
-- **Web app deployed over public HTTPS:** https://merry-shipmas-procuremate.vercel.app (Vercel, Next.js; `/api/compare` verified live).
-- **GitHub public repo:** https://github.com/antjs2109-make/procuremate-agent
+- **Web app deployed over public HTTPS:** https://merry-shipmas-procuremate.vercel.app (Vercel, Next.js; `/api/compare` verified live, 15/15 smoke checks on 2026-12-31).
+- **GitHub public repo:** https://github.com/antjs2109-make/procuremate-agent (MIT `LICENSE` added 2026-12-31).
 - **Agentverse:** hosted agent *ProcureMate Quote Review* (`@procuremate-quote-re`) is live on Agentverse and ASI:One available; it calls this deployment's `/api/compare` for the `sample` flow.
 - **v2 shipped from peer feedback** (see top of this file): messy sample + input/confidence note.
+- **2026-12-31 maintenance:** added the optional Future AGI adapter (off by default), documentation set [`docs/`](docs/), reproducible PII/secret audit (`scripts/pii_audit.py`, 0 findings), and the LICENSE file on GitHub. No application behaviour changed; the live deployment was re-verified after the documentation update.
 - **Remaining at submission:** 60-second demo recording and the event's 2/2/1 peer-feedback gate (done via the Merry Shipmas app).

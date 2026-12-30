@@ -1,0 +1,198 @@
+{
+  "root": ".",
+  "files_tracked": 81,
+  "files_scanned": 81,
+  "finding_count": 0,
+  "findings": [],
+  "synthetic_fixture_matches": 31,
+  "synthetic_fixtures": [
+    {
+      "kind": "synthetic_email",
+      "value": "npurchasing@cobalt-mfg.example",
+      "file": "agent/tests/fixtures/sample_result.json",
+      "line": 1
+    },
+    {
+      "kind": "synthetic_email",
+      "value": "mkim@hanbit-office.example",
+      "file": "data/demo/contract_2026.json",
+      "line": 25
+    },
+    {
+      "kind": "synthetic_phone",
+      "value": "010-1234-5678",
+      "file": "data/demo/contract_2026.json",
+      "line": 25
+    },
+    {
+      "kind": "synthetic_phone",
+      "value": "010-1234-5678",
+      "file": "docs/PII_AUDIT.md",
+      "line": 18
+    },
+    {
+      "kind": "synthetic_resident_number",
+      "value": "900101-1234567",
+      "file": "docs/PII_AUDIT.md",
+      "line": 19
+    },
+    {
+      "kind": "synthetic_email",
+      "value": "a.b@corp.example",
+      "file": "docs/PII_AUDIT.md",
+      "line": 33
+    },
+    {
+      "kind": "synthetic_email",
+      "value": "mkim@hanbit-office.example",
+      "file": "docs/PII_AUDIT.md",
+      "line": 34
+    },
+    {
+      "kind": "synthetic_email",
+      "value": "npurchasing@cobalt-mfg.example",
+      "file": "docs/PII_AUDIT.md",
+      "line": 35
+    },
+    {
+      "kind": "synthetic_email",
+      "value": "purchasing@cobalt-mfg.example",
+      "file": "docs/PII_AUDIT.md",
+      "line": 35
+    },
+    {
+      "kind": "synthetic_email",
+      "value": "purchasing@techwin.example",
+      "file": "docs/PII_AUDIT.md",
+      "line": 36
+    },
+    {
+      "kind": "synthetic_phone",
+      "value": "010-1234-5678",
+      "file": "docs/PII_AUDIT.md",
+      "line": 37
+    },
+    {
+      "kind": "synthetic_resident_number",
+      "value": "900101-1234567",
+      "file": "docs/PII_AUDIT.md",
+      "line": 38
+    },
+    {
+      "kind": "synthetic_email",
+      "value": "purchasing@techwin.example",
+      "file": "lib/engine/__tests__/email.test.ts",
+      "line": 11
+    },
+    {
+      "kind": "synthetic_phone",
+      "value": "010-1234-5678",
+      "file": "lib/engine/__tests__/mask.test.ts",
+      "line": 18
+    },
+    {
+      "kind": "synthetic_phone",
+      "value": "010-1234-5678",
+      "file": "lib/engine/__tests__/mask.test.ts",
+      "line": 19
+    },
+    {
+      "kind": "synthetic_email",
+      "value": "mkim@hanbit-office.example",
+      "file": "lib/engine/__tests__/mask.test.ts",
+      "line": 23
+    },
+    {
+      "kind": "synthetic_email",
+      "value": "mkim@hanbit-office.example",
+      "file": "lib/engine/__tests__/mask.test.ts",
+      "line": 24
+    },
+    {
+      "kind": "synthetic_resident_number",
+      "value": "900101-1234567",
+      "file": "lib/engine/__tests__/mask.test.ts",
+      "line": 30
+    },
+    {
+      "kind": "synthetic_email",
+      "value": "a.b@corp.example",
+      "file": "lib/engine/__tests__/mask.test.ts",
+      "line": 35
+    },
+    {
+      "kind": "synthetic_phone",
+      "value": "010-1234-5678",
+      "file": "lib/engine/__tests__/mask.test.ts",
+      "line": 35
+    },
+    {
+      "kind": "synthetic_phone",
+      "value": "010-1234-5678",
+      "file": "lib/engine/__tests__/mask.test.ts",
+      "line": 54
+    },
+    {
+      "kind": "synthetic_phone",
+      "value": "010-1234-5678",
+      "file": "lib/engine/__tests__/mask.test.ts",
+      "line": 60
+    },
+    {
+      "kind": "synthetic_phone",
+      "value": "010-1234-5678",
+      "file": "lib/engine/__tests__/mask.test.ts",
+      "line": 70
+    },
+    {
+      "kind": "synthetic_email",
+      "value": "mkim@hanbit-office.example",
+      "file": "lib/engine/__tests__/mask.test.ts",
+      "line": 71
+    },
+    {
+      "kind": "synthetic_phone",
+      "value": "010-1234-5678",
+      "file": "lib/engine/mask.ts",
+      "line": 39
+    },
+    {
+      "kind": "synthetic_email",
+      "value": "purchasing@techwin.example",
+      "file": "lib/engine/preset.ts",
+      "line": 22
+    },
+    {
+      "kind": "synthetic_email",
+      "value": "purchasing@cobalt-mfg.example",
+      "file": "lib/quote/samples.ts",
+      "line": 267
+    },
+    {
+      "kind": "synthetic_phone",
+      "value": "010-1234-5678",
+      "file": "scripts/pii_audit.py",
+      "line": 12
+    },
+    {
+      "kind": "synthetic_resident_number",
+      "value": "900101-1234567",
+      "file": "scripts/pii_audit.py",
+      "line": 13
+    },
+    {
+      "kind": "synthetic_phone",
+      "value": "010-1234-5678",
+      "file": "scripts/pii_audit.py",
+      "line": 35
+    },
+    {
+      "kind": "synthetic_resident_number",
+      "value": "900101-1234567",
+      "file": "scripts/pii_audit.py",
+      "line": 36
+    }
+  ],
+  "forbidden_terms_checked": 0,
+  "clean": true
+}
