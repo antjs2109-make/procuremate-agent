@@ -1,5 +1,7 @@
 # ProcureMate Agent — Supplier Quote Review
 
+[![첫선 Verified Debut](https://cheotseon.com/expo/verified/entry-myb3d0ax-69xhe.svg)](https://cheotseon.com/expo/cert/CS-R1-E1575)
+
 **Compare supplier quotes, catch price changes, and prepare an evidence-backed review before you approve a purchase.**
 
 Submission for **Merry Shipmas 2026** · Fetch.ai main challenge — *Get Your Agent Hired*.
